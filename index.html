@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="大澤が手放す物を、ほしい方にお譲りします。盛岡市内で手渡し。">
+<title>断捨離うぇぶ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, friendly local giveaway — 軒先の「ご自由にどうぞ」箱
+   IDEA a kraft cardboard box with handwritten tags: each item is a 0円 tag
+   PICTURE an open kraft box with things peeking out, band across the top
+   COLOUR kraft #c99a5b field, ink #2b2118, stamp red #d8392b, white cards
+   TYPE Dela Gothic One logo + Zen Maru Gothic
+   LAYOUT logo bar, box band (30%), filters, card grid; phone stacks to 2 cols */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#1b1612);--card:light-dark(#fff,#262019);--ink:light-dark(#2b2118,#f3e9dc);--sub:light-dark(#6f6255,#bba98f);--kraft:light-dark(#c99a5b,#7a5a33);--kraft2:light-dark(#b5854a,#5f4526);--red:#d8392b;--line:light-dark(#e6dccd,#3a3027)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--ink);color:var(--bg)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:12px max(5vw,16px)}
+.logo{font:400 26px/1 "Dela Gothic One",sans-serif;letter-spacing:-.02em}
+.logo small{font:700 13px "Zen Maru Gothic",sans-serif;margin-left:8px;opacity:.8}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:inherit;text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px}
+nav a.cta{background:var(--red);color:#fff}
+.hero{background:var(--kraft);color:#2b2118;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
+.hero h1{font:400 clamp(32px,5vw,52px)/1.1 "Dela Gothic One",sans-serif;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{margin:0 0 14px;font-weight:700;max-width:30em}
+.hero .stats{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#fff;color:#2b2118;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.box{width:100%;height:auto;display:block;max-height:280px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 14px inherit;font-family:inherit;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:1 1 220px;font:16px inherit;font-family:inherit;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;color:inherit;font-family:inherit}
+.item:focus-visible,.chip:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ph{aspect-ratio:4/3;background:var(--kraft);position:relative;display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph svg{width:46%;height:auto}
+.tag{position:absolute;top:10px;left:10px;background:#fff;color:var(--red);font:400 18px/1 "Dela Gothic One",sans-serif;padding:6px 10px 6px 18px;border-radius:4px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}
+.badge{position:absolute;bottom:10px;left:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.done{position:absolute;inset:0;background:rgba(27,22,18,.6);color:#fff;display:grid;place-items:center;font:400 22px "Dela Gothic One",sans-serif}
+.body{padding:12px 14px 14px;display:grid;gap:6px}
+.body h3{margin:0;font-size:17px;line-height:1.35}
+.meta{font-size:13px;color:var(--sub)}
+.ways{display:flex;flex-wrap:wrap;gap:4px}
+.way{font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.empty{padding:40px;text-align:center;color:var(--sub);border:2px dashed var(--line);border-radius:14px;margin-top:16px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.how b{display:block;font-size:18px;margin-bottom:4px}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.rules ul{margin:0;padding-left:1.2em}
+h2{font:900 clamp(22px,3vw,28px)/1.2 "Zen Maru Gothic",sans-serif;margin:0 0 12px}
+footer{background:var(--ink);color:var(--bg);font-size:14px}
+.note{font-size:13px;color:var(--sub);margin:8px 0 0}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 24px));background:var(--card);color:var(--ink);max-height:calc(100% - 24px)}
+dialog::backdrop{background:rgba(20,15,10,.55)}
+.dl{padding:20px;display:grid;gap:12px}
+.dl h3{margin:0;font-size:22px}
+label{font-weight:700;font-size:14px;display:grid;gap:4px}
+input,select,textarea{font:16px inherit;font-family:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+fieldset{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:0;display:grid;gap:6px}
+legend{font-weight:700;font-size:14px;padding:0 4px}
+.opt{display:flex;gap:8px;align-items:center;font-weight:500;font-size:15px}
+.opt input{width:22px;min-height:22px;height:22px;flex:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.btn{font:700 16px inherit;font-family:inherit;border:0;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;background:var(--red);color:#fff}
+.btn{text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.dph{aspect-ratio:16/10;border-radius:12px;overflow:hidden}
+.zoomable{cursor:zoom-in}
+.zhint{position:absolute;right:10px;bottom:10px;background:rgba(27,22,18,.7);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+#dZoom{width:100vw;max-width:100vw;height:100%;max-height:100%;margin:0;border-radius:0;background:#111;padding:0}
+#dZoom::backdrop{background:#111}
+.zwrap{width:100%;height:100%;overflow:auto;display:grid;place-items:center}
+.zwrap img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;display:block}
+.zwrap.big{place-items:start}
+.zwrap.big img{max-width:none;max-height:none;width:200%;cursor:zoom-out}
+.zclose{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.9);color:#111;font-size:28px;line-height:1;cursor:pointer}
+.zhelp{position:fixed;left:0;right:0;bottom:12px;margin:0;text-align:center;color:#ddd;font-size:13px;pointer-events:none}
+.gal-wrap{display:grid;gap:6px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal>.dph{flex:0 0 100%;scroll-snap-align:start;border-radius:0}
+.gnav{display:flex;align-items:center;justify-content:center;gap:12px}
+.gbtn{width:44px;height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.gcount{font-weight:700;font-size:14px;min-width:4em;text-align:center}
+.zstep{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:12px;background:rgba(255,255,255,.85);color:#111;font-size:32px;line-height:1;cursor:pointer}
+.zprev{left:8px}.znext{right:8px}
+.zstep[hidden]{display:none}
+.tag.paid{color:#2b2118}
+.price{font:400 22px/1.2 "Dela Gothic One",sans-serif;color:var(--red)}
+.price .meta{font:500 13px "Zen Maru Gothic",sans-serif}
+.chatbtn{background:var(--red);color:#fff!important}
+#dChat{width:min(640px,100vw);max-width:100vw;height:min(100%,900px);max-height:100%;display:none;flex-direction:column;padding:0}
+#dChat[open]{display:flex}
+.ch-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.ch-head b{display:block;font-size:16px;line-height:1.3}
+.ch-head .x{margin-left:auto;flex:none;width:44px;height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.ch-body{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--kraft) 12%,var(--bg))}
+.bub{max-width:82%;padding:9px 12px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+.bub small{display:block;font-size:12px;opacity:.7;margin-top:2px}
+.bub.me{align-self:flex-end;background:#d8392b;color:#fff;border-bottom-right-radius:4px}
+.bub.you{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.ch-foot{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.ch-foot textarea{flex:1;min-height:44px;max-height:120px;resize:none}
+.ch-foot .btn{flex:none}
+.ch-note{font-size:12px;color:var(--sub);text-align:center;margin:4px 0}
+.sum{background:color-mix(in srgb,var(--kraft) 14%,var(--card));border-radius:12px;padding:10px 12px;font-size:14px}
+.sug{display:grid;gap:8px}
+.sg{display:grid;grid-template-columns:24px 72px minmax(0,1fr);gap:10px;align-items:center;font-weight:500;border:2px solid var(--line);border-radius:12px;padding:8px;cursor:pointer}
+.sg:has(input:checked){border-color:var(--red)}
+.sg input{width:22px;height:22px;min-height:22px;margin:0}
+.sth{width:72px;height:54px;aspect-ratio:auto;border-radius:8px;overflow:hidden}
+.sth svg{width:60%}
+.sg b{display:block;font-size:15px;line-height:1.3}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;max-width:calc(100% - 32px)}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.box{max-height:180px}.how,.rules{grid-template-columns:1fr}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.body{padding:10px}.body h3{font-size:15px}nav a{padding:10px 8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">断捨離うぇぶ<small>大澤専用</small></div>
+<nav><a href="#" id="navChat" class="chatbtn" hidden>やりとり</a><a href="#list">さがす</a><a href="#how">受け取り方</a><a href="#rules">約束ごと</a></nav></div></header>
+
+<section class="hero band"><div class="wrap">
+<div><h1>使わない物を、<br>使う人へ。</h1>
+<p>大澤が手放す物を、ほしい方にお譲りします。盛岡市内で直接お会いしてお渡しします。</p>
+<div class="stats"><span class="pill" id="cntAll">0点</span><span class="pill" id="cntFree" hidden></span><span class="pill">盛岡市内で手渡し</span></div></div>
+<svg class="box" viewBox="0 0 520 280" aria-hidden="true">
+<defs><linearGradient id="kf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b77a"/><stop offset="1" stop-color="#c08a48"/></linearGradient></defs>
+<ellipse cx="260" cy="268" rx="230" ry="10" fill="#000" opacity=".15"/>
+<rect x="300" y="40" width="70" height="120" rx="6" fill="#3f6e8c" transform="rotate(12 335 100)"/>
+<rect x="310" y="48" width="12" height="104" fill="#fff" opacity=".35" transform="rotate(12 335 100)"/>
+<circle cx="190" cy="92" r="48" fill="#7a4a2a"/><ellipse cx="190" cy="74" rx="44" ry="14" fill="#9b633b"/><circle cx="190" cy="56" r="8" fill="#7a4a2a"/>
+<rect x="230" y="60" width="60" height="90" rx="4" fill="#d8392b" transform="rotate(-8 260 105)"/><rect x="236" y="70" width="48" height="8" fill="#fff" opacity=".6" transform="rotate(-8 260 105)"/>
+<path d="M120 50 q-14 -40 10 -46 q4 26 -10 46z M130 52 q20 -36 40 -26 q-18 20 -40 26z" fill="#4f8a4b"/><rect x="112" y="50" width="40" height="60" rx="4" fill="#b2502f"/>
+<path d="M60 130 L460 130 L440 262 L80 262 Z" fill="url(#kf)"/>
+<path d="M60 130 L20 96 L250 96 L270 130 Z" fill="#d6a86b"/><path d="M460 130 L500 96 L270 96 L250 130 Z" fill="#b98247"/>
+<path d="M60 130 L460 130 L456 150 L64 150 Z" fill="#000" opacity=".12"/>
+<rect x="170" y="176" width="180" height="56" rx="6" fill="#fff"/>
+<text x="260" y="215" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="30" fill="#d8392b">あげます</text>
+</svg>
+</div></section>
+
+<section class="band" id="list"><div class="wrap">
+<div class="bar"><input class="search" id="q" type="search" placeholder="品物名でさがす" aria-label="さがす"></div>
+<div class="bar" id="cats" style="margin-top:10px"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="how" style="background:color-mix(in srgb,var(--kraft) 18%,var(--bg))"><div class="wrap">
+<h2>受け取り方</h2>
+<div class="how">
+<div><b>1. 「ほしい！」から申し込み</b>お名前・連絡先・都合のよい日時を書いて送信。住所は不要です。</div>
+<div><b>2. メッセージでやりとり</b>申し込むと、サイトの中で大澤とメッセージのやりとりができます。受け渡しの日時と場所はそこで決めます。</div>
+<div><b>3. 会って受け取り</b>盛岡市内で直接お渡しします。有料の品物は、そのときに現金でお支払いください。</div>
+</div></div></section>
+
+<section class="band" id="rules"><div class="wrap rules">
+<div><h2>約束ごと</h2><ul><li>値段は品物ごとに表示しています。「0円」の品物は無料です</li><li>有料の品物は、受け渡しのときに現金でお支払いください（現金のみ）</li><li>お申し込みは先着順です。申し込みがある品物は、受け付けを止めています</li><li>連絡が取れない場合は次の方にお譲りします</li><li>転売目的のお申し込みはご遠慮ください</li></ul></div>
+<div><h2>品物について</h2><ul><li>中古品です。状態は写真と説明でご確認ください</li><li>受け取り後の返品・交換はできません</li><li>大きな物は持ち帰る手段をご用意ください</li></ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap">断捨離うぇぶ（大澤専用）／大澤翼（盛岡市）</div></footer>
+
+<dialog id="dChat" aria-label="大澤とのやりとり"><div class="ch-head"><div><b id="chTitle">大澤とのやりとり</b><span class="meta" id="chItems"></span></div><button class="x" data-chclose aria-label="閉じる">×</button></div><div class="ch-body" id="chBody"></div><form class="ch-foot" id="chForm"><textarea id="chText" rows="1" maxlength="1000" placeholder="メッセージを入力" aria-label="メッセージ"></textarea><button class="btn" id="chSend">送信</button></form></dialog>
+<dialog id="dItem"><div class="dl" id="dBody"></div></dialog>
+<dialog id="dZoom" aria-label="写真"><div class="zwrap" id="zWrap"><img id="zImg" alt=""></div><button class="zclose" data-zclose aria-label="閉じる">×</button><button class="zstep zprev" data-zstep="-1" aria-label="前の写真">‹</button><button class="zstep znext" data-zstep="1" aria-label="次の写真">›</button><p class="zhelp"><span id="zCount"></span>　写真をタップすると拡大／縮小します</p></dialog>
+<script>
+{
+const API="https://script.google.com/macros/s/AKfycbwgssysMZ4EqCo-rUHOdXLY01G30ysR0kQ858SN7yFFqCKzXygoINMV0M5DSDsVeQwdvA/exec";
+let items=[],PREFILL="",CATS=["すべて"];
+const CHAT=(new URLSearchParams(location.search).get("chat")||"").replace(/[^0-9a-f]/g,"");
+const ICON={家具:'<rect x="10" y="8" width="60" height="64" rx="3" fill="#fff"/><rect x="16" y="28" width="48" height="4" fill="#c99a5b"/><rect x="16" y="48" width="48" height="4" fill="#c99a5b"/>',キッチン:'<ellipse cx="40" cy="50" rx="30" ry="20" fill="#fff"/><ellipse cx="40" cy="38" rx="30" ry="10" fill="#f3e9dc"/><circle cx="40" cy="26" r="5" fill="#fff"/>',本:'<rect x="12" y="12" width="20" height="58" fill="#fff"/><rect x="34" y="18" width="16" height="52" fill="#f3e9dc"/><rect x="52" y="10" width="16" height="60" fill="#fff"/>',子ども:'<circle cx="40" cy="30" r="16" fill="#fff"/><rect x="22" y="48" width="36" height="24" rx="8" fill="#fff"/>',衣類:'<path d="M26 10 L40 18 L54 10 L72 24 L62 34 L58 30 L58 72 L22 72 L22 30 L18 34 L8 24Z" fill="#fff"/>',家電:'<rect x="12" y="14" width="56" height="46" rx="6" fill="#fff"/><circle cx="40" cy="37" r="12" fill="#c99a5b"/><rect x="30" y="62" width="20" height="8" fill="#fff"/>',趣味:'<circle cx="30" cy="52" r="18" fill="#fff"/><rect x="40" y="8" width="8" height="46" fill="#fff"/>',インテリア:'<rect x="14" y="10" width="30" height="58" rx="3" fill="#fff"/><rect x="19" y="15" width="20" height="48" fill="#f3e9dc"/><rect x="48" y="40" width="20" height="28" rx="2" fill="#fff"/>',その他:'<rect x="12" y="24" width="56" height="44" rx="4" fill="#fff"/><path d="M12 24 L24 12 L56 12 L68 24Z" fill="#f3e9dc"/>'};
+let cat="すべて",q="";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okImg=u=>/^https:\/\/drive\.google\.com\//.test(u);
+const ph=it=>okImg(it.img)?`<img src="${esc(it.img)}" alt="" loading="lazy">`:`<svg viewBox="0 0 80 80">${ICON[it.c]||ICON.その他}</svg>`;
+const yen=it=>it.p>0?it.p.toLocaleString()+"円":"0円";
+const rank={"受付中":0,"申込あり":1,"お譲り済み":2};
+function prep(){items.forEach((it,i)=>{it.i=i;it.p=Number(it.p)||0;it.imgs=(it.imgs||(it.img?[it.img]:[])).filter(okImg);it.img=it.imgs[0]||""});CATS=["すべて",...new Set(items.map(i=>i.c))]}
+function chips(){$("#cats").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}
+function render(){
+const list=items.filter(it=>(cat==="すべて"||it.c===cat)&&(!q||(it.t+it.d).includes(q))).sort((a,b)=>(rank[a.st]??0)-(rank[b.st]??0)||a.i-b.i);
+$("#cntAll").textContent=items.filter(i=>i.st!=="お譲り済み").length+"点 受付中";
+{const f=items.filter(i=>i.st!=="お譲り済み"&&!(i.p>0)).length;const el=$("#cntFree");el.hidden=!f;el.textContent="無料 "+f+"点"}
+$("#grid").innerHTML=list.length?list.map(it=>`<button class="item" data-i="${it.i}"><div class="ph">${ph(it)}<span class="tag${it.p>0?" paid":""}">${yen(it)}</span>${it.st==="申込あり"?'<span class="badge">申込あり</span>':""}${it.st==="お譲り済み"?'<span class="done">お譲り済み</span>':""}</div><div class="body"><h3>${esc(it.t)}</h3><div class="meta">${esc(it.cond)}</div></div></button>`).join(""):`<div class="empty" style="grid-column:1/-1">${items.length?"条件に合う品物はありません。":"品物を準備中です。"}</div>`;
+}
+const formUrl=names=>PREFILL?PREFILL.replace("__ITEM__",encodeURIComponent(names.join("、"))):"";
+const metaLine=it=>[it.c,it.cond,"盛岡市内で手渡し"].filter(Boolean).map(esc).join("・");
+function suggestFor(it){
+const pool=items.filter(x=>x!==it&&x.st==="受付中");
+return [...pool.filter(x=>x.c===it.c),...pool.filter(x=>x.c!==it.c)].slice(0,3);
+}
+let cur=null,zItem=null,zK=0;
+function gallery(it){
+if(!it.imgs.length)return `<div class="dph ph">${ph(it)}<span class="tag${it.p>0?" paid":""}">${yen(it)}</span></div>`;
+const n=it.imgs.length;
+return `<div class="gal-wrap"><div class="gal" id="gal">${it.imgs.map((u,k)=>`<div class="dph ph zoomable" data-zoom="${it.i}" data-k="${k}" role="button" aria-label="${k+1}枚目の写真を大きく見る"><img src="${esc(u)}" alt=""${k?' loading="lazy"':''}>${k===0?`<span class="tag${it.p>0?" paid":""}">${yen(it)}</span>`:''}<span class="zhint">タップで拡大</span></div>`).join("")}</div>${n>1?`<div class="gnav"><button class="gbtn" data-gstep="-1" aria-label="前の写真">‹</button><span class="gcount" id="gcount">1 / ${n}</span><button class="gbtn" data-gstep="1" aria-label="次の写真">›</button></div>`:""}</div>`;
+}
+function galIndex(){const g=$("#gal");return g?Math.round(g.scrollLeft/Math.max(1,g.clientWidth)):0}
+function galGo(k){const g=$("#gal");if(!g)return;const n=g.children.length;k=(k+n)%n;g.scrollTo({left:k*g.clientWidth,behavior:"smooth"})}
+function zShow(){const im=$("#zImg");im.src=zItem.imgs[zK].replace(/sz=w\d+/,"sz=w2000");im.alt=zItem.t+"（"+(zK+1)+"枚目）";$("#zWrap").classList.remove("big");const n=zItem.imgs.length;$("#zCount").textContent=n>1?(zK+1)+" / "+n:"";document.querySelectorAll(".zstep").forEach(b=>b.hidden=n<2)}
+function ping(it){try{const k="v"+it.no;if(!it.no||sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}fetch(API+"?view="+encodeURIComponent(it.no),{mode:"no-cors"}).catch(()=>{})}
+function openItem(i){
+const it=items[i];if(!it)return;cur=it;
+let act;
+if(it.st==="お譲り済み")act=`<p class="meta" style="margin:0">この品物はお譲り済みです。</p><div class="btns"><button class="btn ghost" data-close>閉じる</button></div>`;
+else if(it.st==="申込あり")act=`<p class="meta" style="margin:0">申し込み受付中のため、ただいま受け付けていません。</p><div class="btns"><button class="btn ghost" data-close>閉じる</button></div>`;
+else act=`<div class="btns"><button class="btn ghost" data-close>閉じる</button><button class="btn" data-want>ほしい！申し込む</button></div>`;
+$("#dBody").innerHTML=`${gallery(it)}<h3>${esc(it.t)}</h3><div class="price">${it.p>0?esc(yen(it))+'<span class="meta">　受け渡しのときに現金でお支払い</span>':"無料"}</div><div class="meta">${metaLine(it)}</div><p style="margin:0;white-space:pre-wrap">${esc(it.d||"")}</p>${act}`;
+if(!$("#dItem").open)$("#dItem").showModal();
+const g=$("#gal");if(g)g.addEventListener("scroll",()=>{const c=$("#gcount");if(c)c.textContent=(galIndex()+1)+" / "+g.children.length},{passive:true});
+$("#dBody").scrollTop=0;
+}
+function call(action,data){return new Promise((res,rej)=>{
+if(window.google&&google.script&&google.script.run){google.script.run.withSuccessHandler(r=>r&&r.ok?res(r.data):rej(new Error(r&&r.error||"エラーが起きました"))).withFailureHandler(rej).api({action,data})}
+else fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,data})}).then(r=>r.json()).then(r=>r.ok?res(r.data):rej(new Error(r.error||"エラーが起きました"))).catch(()=>rej(new Error("通信できませんでした。電波のよい所でもう一度お試しください")))})}
+const store={get(){try{return JSON.parse(localStorage.getItem("dw_chats")||"[]")}catch(e){return[]}},add(t,label){try{const a=store.get().filter(x=>x.t!==t);a.unshift({t,label});localStorage.setItem("dw_chats",JSON.stringify(a.slice(0,20)))}catch(e){}}};
+function navChat(){const a=store.get();const el=$("#navChat");if(el)el.hidden=!a.length}
+function openSuggest(){
+const it=cur;const sug=suggestFor(it);
+if(!sug.length){applyForm([it]);return}
+$("#dBody").innerHTML=`<h3>これもいかがですか？</h3><p class="meta" style="margin:0">「${esc(it.t)}」と一緒に受け取れます。チェックすると、まとめて申し込めます。</p><div class="sug">${sug.map(x=>`<label class="sg"><input type="checkbox" value="${x.i}"><span class="sth ph">${ph(x)}</span><span><b>${esc(x.t)}</b><span class="meta">${x.p>0?esc(yen(x)):"無料"}・${metaLine(x)}</span></span></label>`).join("")}</div><div class="btns"><button class="btn ghost" data-back>戻る</button><button class="btn" id="goNext"></button></div>`;
+const picked=()=>[it,...[...$("#dBody").querySelectorAll(".sg input:checked")].map(c=>items[+c.value])];
+const upd=()=>{const all=picked();const tot=all.reduce((s,x)=>s+(x.p||0),0);$("#goNext").textContent=(all.length>1?`${all.length}点で申し込む`:"この品物だけ申し込む")+(tot>0?`（合計${tot.toLocaleString()}円）`:"")};
+$("#dBody").querySelectorAll(".sg input").forEach(c=>c.addEventListener("change",upd));upd();
+$("#goNext").addEventListener("click",()=>applyForm(picked()));
+}
+function applyForm(list){
+const tot=list.reduce((s,x)=>s+(x.p||0),0);
+$("#dBody").innerHTML=`<h3>申し込み</h3><div class="sum"><b>${list.map(x=>esc(x.t)).join("、")}</b><br>${tot>0?`合計 ${tot.toLocaleString()}円（受け渡しのときに現金で）`:"無料"}・盛岡市内で手渡し</div>
+<form class="dl" id="apForm" style="padding:0">
+<label>お名前 *<input id="apName" maxlength="30" required autocomplete="name"></label>
+<label>連絡先（電話・メール・LINE IDのどれか） *<input id="apContact" maxlength="80" required></label>
+<p class="meta" style="margin:-6px 0 0">メールアドレスを書くと、大澤から返信があったときにメールでお知らせします。</p>
+<label>受け取りに都合のよい日時<textarea id="apWhen" rows="2" maxlength="200" placeholder="例：平日18時以降、土曜の午前"></textarea></label>
+<label>ひとこと<textarea id="apMsg" rows="2" maxlength="500"></textarea></label>
+<p class="meta" style="margin:0" id="apErr" role="alert"></p>
+<div class="btns"><button type="button" class="btn ghost" data-back>戻る</button><button class="btn" id="apGo">申し込む</button></div></form>`;
+$("#apForm").addEventListener("submit",e=>{e.preventDefault();
+const b=$("#apGo");b.disabled=true;b.textContent="送信中…";$("#apErr").textContent="";
+call("apply",{items:list.map(x=>x.t),name:$("#apName").value,contact:$("#apContact").value,when:$("#apWhen").value,msg:$("#apMsg").value}).then(r=>{
+store.add(r.token,list.map(x=>x.t).join("、"));navChat();
+list.forEach(x=>x.st="申込あり");render();
+$("#dBody").innerHTML=`<h3>申し込みました</h3><p style="margin:0">大澤から、このサイトのメッセージでご連絡します。下のボタンから、そのままやりとりできます。</p><p class="meta" style="margin:0">あとから開くときは、画面上の「やりとり」から開けます（この端末とブラウザのみ）。下のURLを控えておくと、ほかの端末からも開けます。</p><input readonly value="${esc(r.url)}" aria-label="やりとりのURL" onclick="this.select()"><div class="btns"><button class="btn ghost" data-close>閉じる</button><button class="btn" data-chat="${esc(r.token)}">やりとりを開く</button></div>`;
+}).catch(err=>{$("#apErr").textContent=err.message;b.disabled=false;b.textContent="申し込む"})});
+}
+let chTok="",chTimer=0,chCount=-1;
+function drawChat(d){
+$("#chItems").textContent=d.items;
+const body=$("#chBody");const atBottom=body.scrollHeight-body.scrollTop-body.clientHeight<60;
+if(d.messages.length===chCount)return;chCount=d.messages.length;
+body.textContent="";
+const n=document.createElement("p");n.className="ch-note";n.textContent="大澤とあなただけのやりとりです";body.appendChild(n);
+d.messages.forEach(m=>{const b=document.createElement("div");b.className="bub "+(m.from==="大澤"?"you":"me");b.textContent=m.text;const s=document.createElement("small");s.textContent=(m.from==="大澤"?"大澤":"あなた")+"・"+m.at;b.appendChild(s);body.appendChild(b)});
+if(atBottom||chCount>=0)body.scrollTop=body.scrollHeight;
+}
+function loadChat(){if(!chTok)return;call("thread",{token:chTok}).then(drawChat).catch(err=>{$("#chBody").textContent=err.message})}
+function openChat(t){chTok=t;chCount=-1;$("#chBody").textContent="読み込み中…";if($("#dItem").open)$("#dItem").close();$("#dChat").showModal();loadChat();clearInterval(chTimer);chTimer=setInterval(()=>{if(!document.hidden)loadChat()},8000)}
+function closeChat(){clearInterval(chTimer);chTok="";$("#dChat").close()}
+$("#chForm").addEventListener("submit",e=>{e.preventDefault();const ta=$("#chText");const v=ta.value.trim();if(!v||!chTok)return;
+const b=$("#chSend");b.disabled=true;call("send",{token:chTok,text:v}).then(d=>{ta.value="";chCount=-1;drawChat(d)}).catch(err=>alertChat(err)).finally(()=>{b.disabled=false})});
+function alertChat(err){const n=document.createElement("p");n.className="ch-note";n.textContent=err.message;$("#chBody").appendChild(n)}
+function chatList(){const a=store.get();if(a.length===1){openChat(a[0].t);return}
+$("#dBody").innerHTML=`<h3>やりとり</h3><div class="sug">${a.map(x=>`<button class="btn ghost" data-chat="${esc(x.t)}" style="justify-content:flex-start">${esc(x.label)}</button>`).join("")}</div><div class="btns"><button class="btn ghost" data-close>閉じる</button></div>`;if(!$("#dItem").open)$("#dItem").showModal()}
+document.addEventListener("click",e=>{
+const c=e.target.closest("[data-cat]");if(c){cat=c.dataset.cat;chips();render();return}
+const it=e.target.closest(".item");if(it){openItem(+it.dataset.i);ping(items[+it.dataset.i]);return}
+const z=e.target.closest("[data-zoom]");if(z){zItem=items[+z.dataset.zoom];zK=+z.dataset.k||0;zShow();$("#dZoom").showModal();return}
+const gs=e.target.closest("[data-gstep]");if(gs){galGo(galIndex()+(+gs.dataset.gstep));return}
+const zs=e.target.closest("[data-zstep]");if(zs&&zItem){const n=zItem.imgs.length;zK=(zK+(+zs.dataset.zstep)+n)%n;zShow();return}
+if(e.target.closest("[data-zclose]")){$("#dZoom").close();return}
+if(e.target.id==="zImg"){$("#zWrap").classList.toggle("big");return}
+if(e.target.id==="dZoom"||e.target.id==="zWrap"){$("#dZoom").close();return}
+if(e.target.closest("[data-close]")){$("#dItem").close();return}
+if(e.target.closest("[data-want]")){openSuggest();return}
+if(e.target.closest("[data-back]")&&cur){openItem(cur.i);return}
+const ct=e.target.closest("[data-chat]");if(ct){e.preventDefault();openChat(ct.dataset.chat);return}
+if(e.target.closest("[data-chclose]")){closeChat();return}
+if(e.target.id==="navChat"){e.preventDefault();chatList();return}
+});
+$("#q").addEventListener("input",e=>{q=e.target.value.trim();render()});
+function fail(){$("#grid").innerHTML=`<div class="empty" style="grid-column:1/-1">品物を読み込めませんでした。<br>時間をおいて開き直すか、<a href="${API}">こちら</a>から開いてください。</div>`}
+$("#grid").innerHTML='<div class="empty" style="grid-column:1/-1">品物を読み込んでいます…</div>';navChat();
+if(CHAT.length===32){store.add(CHAT,"申し込んだ品物");navChat();setTimeout(()=>openChat(CHAT),0)}
+{const timer=setTimeout(fail,15000);
+fetch(API+"?format=json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{clearTimeout(timer);items=Array.isArray(d.items)?d.items:[];PREFILL=typeof d.prefill==="string"&&d.prefill.startsWith("https://docs.google.com/forms/")?d.prefill:"";prep();chips();render()}).catch(()=>{clearTimeout(timer);fail()});}
+}
+</script>
+</body>
+</html>
