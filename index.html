@@ -103,15 +103,44 @@ legend{font-weight:700;font-size:14px;padding:0 4px}
 .chatbtn{background:var(--red);color:#fff!important}
 #dChat{width:min(640px,100vw);max-width:100vw;height:min(100%,900px);max-height:100%;display:none;flex-direction:column;padding:0}
 #dChat[open]{display:flex}
-.ch-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
-.ch-head b{display:block;font-size:16px;line-height:1.3}
-.ch-head .x{margin-left:auto;flex:none;width:44px;height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
-.ch-body{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--kraft) 12%,var(--bg))}
-.bub{max-width:82%;padding:9px 12px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
-.bub small{display:block;font-size:12px;opacity:.7;margin-top:2px}
-.bub.me{align-self:flex-end;background:#d8392b;color:#fff;border-bottom-right-radius:4px}
-.bub.you{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
-.ch-foot{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.ch-head{padding:6px 8px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;background:var(--card)}
+.ch-head b{text-align:center;font-size:16px}
+.ch-head .x:focus:not(:focus-visible){outline:none}
+.ch-head .x{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer;border-radius:999px}
+.ch-body{flex:1;overflow-y:auto;background:var(--bg)}
+.tr-sec{padding:14px 16px;border-bottom:8px solid color-mix(in srgb,var(--kraft) 10%,var(--bg))}
+.tr-sec h4{margin:0 0 10px;font-size:14px;color:var(--sub);font-weight:700}
+.tr-st{background:light-dark(#fff6dc,#3a3018);border:1px solid light-dark(#f1dfa6,#5a4a22);border-radius:10px;padding:12px 14px}
+.tr-st b{display:flex;gap:6px;align-items:center;font-size:15px}
+.tr-st p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.tr-st.done{background:light-dark(#e9f6ec,#1d3324);border-color:light-dark(#bfe3c8,#2f5a3b)}
+.tr-steps{display:flex;margin:14px 0 2px;list-style:none;padding:0;counter-reset:s}
+.tr-steps li{flex:1;text-align:center;font-size:12px;color:var(--sub);position:relative}
+.tr-steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:26px;height:26px;margin:0 auto 4px;border-radius:999px;background:var(--line);color:var(--sub);font-weight:700;position:relative;z-index:1}
+.tr-steps li+li::after{content:"";position:absolute;top:12px;right:50%;width:100%;height:2px;background:var(--line)}
+.tr-steps li.on{color:var(--ink);font-weight:700}
+.tr-steps li.on::before{background:var(--red);color:#fff}
+.tr-steps li.on::after{background:var(--red)}
+.tr-links{margin-top:10px}
+.tr-links a{display:flex;justify-content:flex-end;gap:6px;padding:8px 0;color:light-dark(#1f6fb2,#7db8ea);font-size:14px;text-decoration:none}
+.tr-good{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:6px 0}
+.tr-good .th{width:64px;height:64px;border-radius:8px;background:var(--kraft) center/cover no-repeat}
+.tr-good b{display:block;font-size:14px;line-height:1.4}
+.tr-good span{font-size:14px;color:var(--red);font-weight:700}
+.tr-pay{font-size:13px;color:var(--sub);margin-top:6px}
+.tr-who{display:flex;align-items:center;gap:12px}
+.ava{flex:none;width:40px;height:40px;border-radius:999px;background:var(--kraft);color:#2b2118;display:grid;place-items:center;font-weight:700}
+.ava.s{width:32px;height:32px;font-size:13px}
+.tr-msgs{display:flex;flex-direction:column;gap:12px}
+.mrow{display:flex;gap:8px;align-items:flex-start}
+.mrow.me{justify-content:flex-end}
+.mrow .nm{font-size:12px;color:var(--sub);margin-bottom:3px}
+.bub{max-width:min(78vw,420px);padding:10px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.55}
+.bub small{display:block;font-size:11px;color:var(--sub);margin-top:6px}
+.mrow.me .bub{background:light-dark(#cfe6fb,#24435f);color:var(--ink)}
+.mrow.you .bub{background:light-dark(#eeeeee,#2f2924);color:var(--ink)}
+.mnote{align-self:center;font-size:12px;background:color-mix(in srgb,var(--kraft) 22%,var(--bg));border-radius:999px;padding:6px 14px;text-align:center}
+.ch-foot{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
 .ch-foot textarea{flex:1;min-height:44px;max-height:120px;resize:none}
 .ch-foot .btn{flex:none}
 .ch-note{font-size:12px;color:var(--sub);text-align:center;margin:4px 0}
@@ -175,7 +204,7 @@ legend{font-weight:700;font-size:14px;padding:0 4px}
 
 <footer class="band"><div class="wrap">断捨離うぇぶ（大澤専用）／大澤翼（盛岡市）</div></footer>
 
-<dialog id="dChat" aria-label="大澤とのやりとり"><div class="ch-head"><div><b id="chTitle">大澤とのやりとり</b><span class="meta" id="chItems"></span></div><button class="x" data-chclose aria-label="閉じる">×</button></div><div class="ch-body" id="chBody"></div><form class="ch-foot" id="chForm"><textarea id="chText" rows="1" maxlength="1000" placeholder="メッセージを入力" aria-label="メッセージ"></textarea><button class="btn" id="chSend">送信</button></form></dialog>
+<dialog id="dChat" aria-label="取引画面"><div class="ch-head"><button class="x" data-chclose aria-label="閉じる">←</button><b id="chTitle">取引画面</b><span></span></div><div class="ch-body" id="chBody"></div><form class="ch-foot" id="chForm"><textarea id="chText" rows="1" maxlength="1000" placeholder="メッセージを入力" aria-label="メッセージ"></textarea><button class="btn" id="chSend">送信</button></form></dialog>
 <dialog id="dItem"><div class="dl" id="dBody"></div></dialog>
 <dialog id="dZoom" aria-label="写真"><div class="zwrap" id="zWrap"><img id="zImg" alt=""></div><button class="zclose" data-zclose aria-label="閉じる">×</button><button class="zstep zprev" data-zstep="-1" aria-label="前の写真">‹</button><button class="zstep znext" data-zstep="1" aria-label="次の写真">›</button><p class="zhelp"><span id="zCount"></span>　写真をタップすると拡大／縮小します</p></dialog>
 <script>
@@ -260,20 +289,29 @@ $("#dBody").innerHTML=`<h3>申し込みました</h3><p style="margin:0">大澤�
 }).catch(err=>{$("#apErr").textContent=err.message;b.disabled=false;b.textContent="申し込む"})});
 }
 let chTok="",chTimer=0,chCount=-1;
+const STG=[["受け渡しの日時を決めましょう","下のメッセージで、大澤と受け渡しの日時と場所を決めてください。"],["受け渡し日が決まりました","約束の日時に、盛岡市内でお会いしましょう。"],["お取引が完了しました","ありがとうございました。大切に使ってください。"]];
+let chKey="";
 function drawChat(d){
-$("#chItems").textContent=d.items;
-const body=$("#chBody");const atBottom=body.scrollHeight-body.scrollTop-body.clientHeight<60;
-if(d.messages.length===chCount)return;chCount=d.messages.length;
-body.textContent="";
-const n=document.createElement("p");n.className="ch-note";n.textContent="大澤とあなただけのやりとりです";body.appendChild(n);
-d.messages.forEach(m=>{const b=document.createElement("div");b.className="bub "+(m.from==="大澤"?"you":"me");b.textContent=m.text;const s=document.createElement("small");s.textContent=(m.from==="大澤"?"大澤":"あなた")+"・"+m.at;b.appendChild(s);body.appendChild(b)});
-if(atBottom||chCount>=0)body.scrollTop=body.scrollHeight;
+const st=Math.min(2,Math.max(0,Number(d.stage)||0));const goods=d.goods||String(d.items||"").split("、").map(t=>({t,img:"",p:0}));
+const key=st+"|"+d.messages.length;if(key===chKey)return;chKey=key;
+const body=$("#chBody");const atBottom=chCount<0||body.scrollHeight-body.scrollTop-body.clientHeight<80;chCount=d.messages.length;
+const total=goods.reduce((a,g)=>a+(g.p||0),0);
+const msgs=d.messages.map(m=>{if(m.from==="お知らせ")return `<div class="mnote">${esc(m.text)}<br><small>${esc(m.at)}</small></div>`;
+const me=m.from!=="大澤";return me?`<div class="mrow me"><div class="bub">${esc(m.text)}<small>${esc(m.at)}</small></div></div>`:`<div class="mrow you"><span class="ava s">大</span><div><div class="nm">大澤</div><div class="bub">${esc(m.text)}<small>${esc(m.at)}</small></div></div></div>`}).join("");
+body.innerHTML=`<div class="tr-sec"><div class="tr-st${st===2?" done":""}"><b>${st===2?"✓":"⏱"} ${STG[st][0]}</b><p>${STG[st][1]}</p></div>
+<ol class="tr-steps"><li class="on">申し込み</li><li class="${st>=1?"on":""}">日時決定</li><li class="${st>=2?"on":""}">受け渡し完了</li></ol>
+<div class="tr-links"><a href="#how" data-chgo>受け取りの流れ ›</a><a href="#rules" data-chgo>約束ごと ›</a></div></div>
+<div class="tr-sec"><h4>お取引の品物</h4>${goods.map(g=>`<div class="tr-good"><div class="th"${g.img?` style="background-image:url('${esc(g.img)}')"`:""}></div><div><b>${esc(g.t)}</b><span>${g.p>0?g.p.toLocaleString()+"円":"0円（無料）"}</span></div></div>`).join("")}
+<div class="tr-pay">${total>0?"お支払い："+total.toLocaleString()+"円（受け渡しのときに現金で）":"お支払いはありません"}${d.applied?"<br>申込日時："+esc(d.applied):""}</div></div>
+<div class="tr-sec"><h4>お取引の相手</h4><div class="tr-who"><span class="ava">大</span><div><b>大澤翼</b><div class="meta">盛岡市・直接手渡し</div></div></div></div>
+<div class="tr-sec" style="border:0"><h4>取引メッセージ</h4><div class="tr-msgs">${msgs}</div><p class="ch-note" style="margin-top:14px">大澤とあなただけのやりとりです</p></div>`;
+if(atBottom)body.scrollTop=body.scrollHeight;
 }
 function loadChat(){if(!chTok)return;call("thread",{token:chTok}).then(drawChat).catch(err=>{$("#chBody").textContent=err.message})}
-function openChat(t){chTok=t;chCount=-1;$("#chBody").textContent="読み込み中…";if($("#dItem").open)$("#dItem").close();$("#dChat").showModal();loadChat();clearInterval(chTimer);chTimer=setInterval(()=>{if(!document.hidden)loadChat()},8000)}
+function openChat(t){chTok=t;chCount=-1;chKey="";$("#chBody").textContent="読み込み中…";if($("#dItem").open)$("#dItem").close();$("#dChat").showModal();loadChat();clearInterval(chTimer);chTimer=setInterval(()=>{if(!document.hidden)loadChat()},8000)}
 function closeChat(){clearInterval(chTimer);chTok="";$("#dChat").close()}
 $("#chForm").addEventListener("submit",e=>{e.preventDefault();const ta=$("#chText");const v=ta.value.trim();if(!v||!chTok)return;
-const b=$("#chSend");b.disabled=true;call("send",{token:chTok,text:v}).then(d=>{ta.value="";chCount=-1;drawChat(d)}).catch(err=>alertChat(err)).finally(()=>{b.disabled=false})});
+const b=$("#chSend");b.disabled=true;call("send",{token:chTok,text:v}).then(d=>{ta.value="";chCount=-1;chKey="";drawChat(d)}).catch(err=>alertChat(err)).finally(()=>{b.disabled=false})});
 function alertChat(err){const n=document.createElement("p");n.className="ch-note";n.textContent=err.message;$("#chBody").appendChild(n)}
 function chatList(){const a=store.get();if(a.length===1){openChat(a[0].t);return}
 $("#dBody").innerHTML=`<h3>やりとり</h3><div class="sug">${a.map(x=>`<button class="btn ghost" data-chat="${esc(x.t)}" style="justify-content:flex-start">${esc(x.label)}</button>`).join("")}</div><div class="btns"><button class="btn ghost" data-close>閉じる</button></div>`;if(!$("#dItem").open)$("#dItem").showModal()}
@@ -291,6 +329,7 @@ if(e.target.closest("[data-want]")){openSuggest();return}
 if(e.target.closest("[data-back]")&&cur){openItem(cur.i);return}
 const ct=e.target.closest("[data-chat]");if(ct){e.preventDefault();openChat(ct.dataset.chat);return}
 if(e.target.closest("[data-chclose]")){closeChat();return}
+if(e.target.closest("[data-chgo]")){closeChat();return}
 if(e.target.id==="navChat"){e.preventDefault();chatList();return}
 });
 $("#q").addEventListener("input",e=>{q=e.target.value.trim();render()});
