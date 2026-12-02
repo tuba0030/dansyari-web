@@ -143,6 +143,11 @@ legend{font-weight:700;font-size:14px;padding:0 4px}
 .ch-foot{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
 .ch-foot textarea{flex:1;min-height:44px;max-height:120px;resize:none}
 .ch-foot .btn{flex:none}
+.wish{border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;margin:0;display:grid;gap:10px}
+.wish legend{font-weight:700;padding:0 4px}
+.wrow{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;align-items:center}
+.wrow .wl{grid-column:1/-1;font-size:14px;font-weight:700}
+.wrow select{min-height:44px;font-size:15px;padding:8px 10px;width:100%}
 .ch-note{font-size:12px;color:var(--sub);text-align:center;margin:4px 0}
 .sum{background:color-mix(in srgb,var(--kraft) 14%,var(--card));border-radius:12px;padding:10px 12px;font-size:14px}
 .sug{display:grid;gap:8px}
@@ -192,7 +197,7 @@ legend{font-weight:700;font-size:14px;padding:0 4px}
 <section class="band" id="how" style="background:color-mix(in srgb,var(--kraft) 18%,var(--bg))"><div class="wrap">
 <h2>受け取り方</h2>
 <div class="how">
-<div><b>1. 「ほしい！」から申し込み</b>お名前・連絡先・都合のよい日時を書いて送信。住所は不要です。</div>
+<div><b>1. 「ほしい！」から申し込み</b>お名前・連絡先と、受け取りの希望日（12月20日まで・第三希望まで）を選んで送信。住所は不要です。</div>
 <div><b>2. メッセージでやりとり</b>申し込むと、サイトの中で大澤とメッセージのやりとりができます。受け渡しの日時と場所はそこで決めます。</div>
 <div><b>3. 会って受け取り</b>盛岡市内で直接お渡しします。有料の品物は、そのときに現金でお支払いください。</div>
 </div></div></section>
@@ -269,6 +274,18 @@ const upd=()=>{const all=picked();const tot=all.reduce((s,x)=>s+(x.p||0),0);$("#
 $("#dBody").querySelectorAll(".sg input").forEach(c=>c.addEventListener("change",upd));upd();
 $("#goNext").addEventListener("click",()=>applyForm(picked()));
 }
+const WISH_END=new Date(2026,11,20);const WISH_END_LABEL="12月20日";
+const WISH_TIMES=["何時でも","午前 9〜12時","午後 12〜17時","夕方 17〜20時"];
+let wishErr="";
+function wishDays(){const out=[],d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+1);
+for(;d<=WISH_END;d.setDate(d.getDate()+1))out.push(`${d.getMonth()+1}/${d.getDate()}(${"日月火水木金土"[d.getDay()]})`);return out}
+function wishRows(){const days=wishDays();if(!days.length)return '<p class="meta" style="margin:0">受け渡しの受付期間（'+WISH_END_LABEL+'まで）が終わりました。ひとこと欄に希望を書いてください。</p>';
+return ["第一希望 *","第二希望","第三希望"].map((l,i)=>`<div class="wrow"><span class="wl">${l}</span><select id="wD${i}" aria-label="${l}の日付"><option value="">日付を選ぶ</option>${days.map(x=>`<option>${x}</option>`).join("")}</select><select id="wT${i}" aria-label="${l}の時間帯">${WISH_TIMES.map(x=>`<option>${x}</option>`).join("")}</select></div>`).join("")}
+function wishText(){if(!wishDays().length)return "";const picks=[];
+for(let i=0;i<3;i++){const d=$("#wD"+i).value,t=$("#wT"+i).value;if(!d)continue;const v=d+" "+t;
+if(picks.some(p=>p.v===v)){wishErr="同じ日時が重なっています。別の日時を選んでください。";return null}picks.push({i,v})}
+if(!$("#wD0").value){wishErr="第一希望の日付を選んでください。";return null}
+return picks.map(p=>["第一","第二","第三"][p.i]+"希望："+p.v).join("／")}
 function applyForm(list){
 const tot=list.reduce((s,x)=>s+(x.p||0),0);
 $("#dBody").innerHTML=`<h3>申し込み</h3><div class="sum"><b>${list.map(x=>esc(x.t)).join("、")}</b><br>${tot>0?`合計 ${tot.toLocaleString()}円（受け渡しのときに現金で）`:"無料"}・盛岡市内で手渡し</div>
@@ -276,13 +293,14 @@ $("#dBody").innerHTML=`<h3>申し込み</h3><div class="sum"><b>${list.map(x=>es
 <label>お名前 *<input id="apName" maxlength="30" required autocomplete="name"></label>
 <label>連絡先（電話・メール・LINE IDのどれか） *<input id="apContact" maxlength="80" required></label>
 <p class="meta" style="margin:-6px 0 0">メールアドレスを書くと、大澤から返信があったときにメールでお知らせします。</p>
-<label>受け取りに都合のよい日時<textarea id="apWhen" rows="2" maxlength="200" placeholder="例：平日18時以降、土曜の午前"></textarea></label>
+<fieldset class="wish"><legend>受け取りの希望日（${WISH_END_LABEL}まで）</legend>${wishRows()}<p class="meta" style="margin:0">第一希望は必ず選んでください。第二・第三希望は空けたままでも大丈夫です。</p></fieldset>
 <label>ひとこと<textarea id="apMsg" rows="2" maxlength="500"></textarea></label>
 <p class="meta" style="margin:0" id="apErr" role="alert"></p>
 <div class="btns"><button type="button" class="btn ghost" data-back>戻る</button><button class="btn" id="apGo">申し込む</button></div></form>`;
 $("#apForm").addEventListener("submit",e=>{e.preventDefault();
 const b=$("#apGo");b.disabled=true;b.textContent="送信中…";$("#apErr").textContent="";
-call("apply",{items:list.map(x=>x.t),name:$("#apName").value,contact:$("#apContact").value,when:$("#apWhen").value,msg:$("#apMsg").value}).then(r=>{
+const when=wishText();if(when===null){$("#apErr").textContent=wishErr;b.disabled=false;b.textContent="申し込む";return}
+call("apply",{items:list.map(x=>x.t),name:$("#apName").value,contact:$("#apContact").value,when,msg:$("#apMsg").value}).then(r=>{
 store.add(r.token,list.map(x=>x.t).join("、"));navChat();
 list.forEach(x=>x.st="申込あり");render();
 $("#dBody").innerHTML=`<h3>申し込みました</h3><p style="margin:0">大澤から、このサイトのメッセージでご連絡します。下のボタンから、そのままやりとりできます。</p><p class="meta" style="margin:0">あとから開くときは、画面上の「やりとり」から開けます（この端末とブラウザのみ）。下のURLを控えておくと、ほかの端末からも開けます。</p><input readonly value="${esc(r.url)}" aria-label="やりとりのURL" onclick="this.select()"><div class="btns"><button class="btn ghost" data-close>閉じる</button><button class="btn" data-chat="${esc(r.token)}">やりとりを開く</button></div>`;
