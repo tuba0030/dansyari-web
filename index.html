@@ -160,22 +160,22 @@ legend{font-weight:700;font-size:14px;padding:0 4px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;max-width:calc(100% - 32px)}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-.kb-band{background:var(--ink);color:var(--bg);padding-block:22px}
-.kb-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;text-align:center}
-.kb-lead{margin:0;font-weight:700}
-.kb{display:flex;gap:4px}
-.kb span{display:grid;place-items:center;width:34px;height:48px;border-radius:6px;background:#111;color:#ffb23e;font:400 30px/1 "Dela Gothic One",sans-serif;box-shadow:inset 0 -2px 0 rgba(255,255,255,.08),inset 0 2px 6px rgba(0,0,0,.6)}
-.kb-hit{flex-basis:100%;display:grid;gap:2px;justify-items:center;background:var(--red);color:#fff;border-radius:12px;padding:10px 16px;margin-top:6px;transform:rotate(-1.5deg)}
-.kb-hit b{font:400 22px/1.2 "Dela Gothic One",sans-serif}
+.hl{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.kbm{display:flex;align-items:center;gap:6px}
+.kbm small{font-size:12px;font-weight:700;opacity:.8;white-space:nowrap}
+.kb{display:flex;gap:2px}
+.kb span{display:grid;place-items:center;width:15px;height:22px;border-radius:3px;background:#111;color:#ffb23e;font:400 14px/1 "Dela Gothic One",sans-serif;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+.kb-hit{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 10px;background:var(--red);color:#fff;padding:8px 16px;text-align:center}
+.kb-hit b{font:400 17px/1.2 "Dela Gothic One",sans-serif}
 .kb-hit span{font-size:14px;font-weight:700}
-@media(max-width:400px){.kb span{width:28px;height:40px;font-size:24px}}
 @media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.box{max-height:180px}.how,.rules{grid-template-columns:1fr}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.body{padding:10px}.body h3{font-size:15px}nav a{padding:10px 8px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="logo">断捨離うぇぶ<small>大澤専用</small></div>
+<header><div class="wrap"><div class="hl"><div class="logo">断捨離うぇぶ<small>大澤専用</small></div><div class="kbm" id="kiri" hidden title="これまでのお客さまの数"><span class="kb" id="kbNum"></span><small>人目のお客さま</small></div></div>
 <nav><a href="#" id="navChat" class="chatbtn" hidden>やりとり</a><a href="#list">さがす</a><a href="#how">受け取り方</a><a href="#rules">約束ごと</a></nav></div></header>
+<div class="kb-hit" id="kbHit" hidden role="status"><b>キリ番です！</b><span id="kbHitT"></span></div>
 
 <section class="hero band"><div class="wrap">
 <div><h1>使わない物を、<br>使う人へ。</h1>
@@ -216,10 +216,6 @@ legend{font-weight:700;font-size:14px;padding:0 4px}
 <div><h2>品物について</h2><ul><li>中古品です。状態は写真と説明でご確認ください</li><li>受け取り後の返品・交換はできません</li><li>大きな物は持ち帰る手段をご用意ください</li></ul></div>
 </div></section>
 
-<section class="band kb-band" id="kiri" hidden><div class="wrap kb-wrap">
-<p class="kb-lead">あなたは</p><div class="kb" id="kbNum" aria-live="polite"></div><p class="kb-lead">人目のお客さまです</p>
-<div class="kb-hit" id="kbHit" hidden><b>キリ番です！</b><span id="kbHitT"></span></div>
-</div></section>
 <footer class="band"><div class="wrap">断捨離うぇぶ（大澤専用）／大澤翼（盛岡市）</div></footer>
 
 <dialog id="dChat" aria-label="取引画面"><div class="ch-head"><button class="x" data-chclose aria-label="閉じる">←</button><b id="chTitle">取引画面</b><span></span></div><div class="ch-body" id="chBody"></div><form class="ch-foot" id="chForm"><textarea id="chText" rows="1" maxlength="1000" placeholder="メッセージを入力" aria-label="メッセージ"></textarea><button class="btn" id="chSend">送信</button></form></dialog>
