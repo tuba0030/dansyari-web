@@ -259,10 +259,10 @@ function galGo(k){const g=$("#gal");if(!g)return;const n=g.children.length;k=(k+
 function zShow(){const im=$("#zImg");im.src=zItem.imgs[zK].replace(/sz=w\d+/,"sz=w2000");im.alt=zItem.t+"（"+(zK+1)+"枚目）";$("#zWrap").classList.remove("big");const n=zItem.imgs.length;$("#zCount").textContent=n>1?(zK+1)+" / "+n:"";document.querySelectorAll(".zstep").forEach(b=>b.hidden=n<2)}
 function isKiri(n){if(n<=0)return false;const t=String(n);if(n%100===0)return true;if(t.length>=3&&/^(\d)\1+$/.test(t))return true;if(t.length>=4&&"0123456789".includes(t))return true;return false}
 function kiriban(){
-const NS="https://api.counterapi.dev/v1/tuba0030-dansyari-web/top";let up=true;
+let up=true;
 try{if(sessionStorage.getItem("kb_seen"))up=false;else sessionStorage.setItem("kb_seen","1")}catch(e){}
-fetch(up?NS+"/up":NS+"/").then(r=>r.ok?r.json():Promise.reject()).then(r=>{
-const n=Math.floor(Number(r&&(r.count??r.value??(r.data&&(r.data.up_count??r.data.count))))||0);if(!n)return;
+fetch(API+"?visit="+(up?"up":"get")).then(r=>r.ok?r.json():Promise.reject()).then(r=>{
+const n=Math.floor(Number(r&&r.count)||0);if(!n)return;
 const t=String(n).padStart(5,"0");$("#kbNum").innerHTML=[...t].map(d=>`<span>${d}</span>`).join("");$("#kbNum").setAttribute("aria-label",n+"人目");
 if(isKiri(n)){$("#kbHit").hidden=false;$("#kbHitT").textContent=n.toLocaleString()+"番を踏みました。この画面を保存しておいてくださいね。"}
 $("#kiri").hidden=false}).catch(()=>{})}
