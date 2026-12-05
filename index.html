@@ -258,7 +258,7 @@ return `<div class="gal-wrap"><div class="gal" id="gal">${it.imgs.map((u,k)=>`<d
 function galIndex(){const g=$("#gal");return g?Math.round(g.scrollLeft/Math.max(1,g.clientWidth)):0}
 function galGo(k){const g=$("#gal");if(!g)return;const n=g.children.length;k=(k+n)%n;g.scrollTo({left:k*g.clientWidth,behavior:"smooth"})}
 function zShow(){const im=$("#zImg");im.src=zItem.imgs[zK].replace(/sz=w\d+/,"sz=w2000");im.alt=zItem.t+"（"+(zK+1)+"枚目）";$("#zWrap").classList.remove("big");const n=zItem.imgs.length;$("#zCount").textContent=n>1?(zK+1)+" / "+n:"";document.querySelectorAll(".zstep").forEach(b=>b.hidden=n<2)}
-function isKiri(n){if(n<100)return false;const t=String(n);return /^[1-9]0+$/.test(t)||/^(\d)\1+$/.test(t)}
+function isKiri(n){if(n<10)return false;const t=String(n);return /^[1-9]0+$/.test(t)||/^(\d)\1+$/.test(t)}
 function kiriban(){
 let up=true;
 try{if(sessionStorage.getItem("kb_seen"))up=false;else sessionStorage.setItem("kb_seen","1")}catch(e){}
